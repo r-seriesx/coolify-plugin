@@ -10,7 +10,7 @@ export const requiredPackedPaths = [
   ".mcp.json.example",
   ".app.json.example",
   ".codex-plugin/plugin.json",
-  "skills/coolify/SKILL.md",
+  "skills/coolify-plugin/SKILL.md",
   "README.md",
   "LICENSE",
 ] as const;

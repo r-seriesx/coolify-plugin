@@ -11,7 +11,7 @@
 
 ## Packaging
 - Portable plugin files live at the repository root. Cursor-specific files live under `plugins/cursor/`.
-- Keep `plugins/cursor/skills/coolify/SKILL.md` in sync with `skills/coolify/SKILL.md`.
+- Keep `plugins/cursor/skills/coolify-plugin/SKILL.md` in sync with `skills/coolify-plugin/SKILL.md`.
 
 ## Verification
 - Run `bun run check` after source, API contract, or plugin manifest changes.
