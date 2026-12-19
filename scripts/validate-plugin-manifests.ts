@@ -68,7 +68,10 @@ const cursorVariableProperties = cursorVariables.properties as Json;
 const cursorMcpServer = ((parsed["plugins/cursor/mcp.json"].mcpServers as Json).coolify as Json);
 const cursorMcpEnv = cursorMcpServer.env as Json;
 if (cursorPlugin.name !== "coolify-plugin" || cursorPlugin.skills !== "./skills/" || cursorPlugin.mcpServers !== "./mcp.json" || cursorPlugin.logo !== "assets/coolify.png" || cursorPlugin.homepage !== officialWebsite) throw new Error("Cursor plugin manifest must reference the official website and shipped components");
-if (await Bun.file("plugins/cursor/skills/coolify/SKILL.md").text() !== await Bun.file("skills/coolify/SKILL.md").text()) throw new Error("Cursor skill must match the root Coolify skill");
+if (parsed[".codex-plugin/plugin.json"].skills !== "./skills/") throw new Error("Codex must reference the root skills directory");
+const rootSkill = await Bun.file("skills/coolify-plugin/SKILL.md").text();
+if (!/^---\r?\nname: coolify-plugin\r?\n/u.test(rootSkill)) throw new Error("Skill name must match the coolify-plugin directory");
+if (await Bun.file("plugins/cursor/skills/coolify-plugin/SKILL.md").text() !== rootSkill) throw new Error("Cursor skill must match the root Coolify Plugin skill");
 if (!(await Bun.file("plugins/cursor/assets/coolify.png").exists())) throw new Error("Cursor plugin logo is missing");
 if (cursorVariables.type !== "object" || JSON.stringify(cursorVariables.required) !== "[]" || !("CURSOR_COOLIFY_BASE_URL" in cursorVariableProperties) || !("CURSOR_COOLIFY_ACCESS_TOKEN" in cursorVariableProperties) || "COOLIFY_BASE_URL" in cursorVariableProperties || "COOLIFY_ACCESS_TOKEN" in cursorVariableProperties) throw new Error("Cursor plugin must declare only optional Configure aliases");
 for (const name of ["CURSOR_COOLIFY_BASE_URL", "CURSOR_COOLIFY_ACCESS_TOKEN"]) {
